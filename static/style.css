@@ -1,0 +1,26 @@
+*{
+    margin: 10px;
+    padding: 10px;
+}
+
+main{
+    display: flex;
+}
+
+.itemsList {
+    border: 1px solid black;
+    border-radius: 10px;
+    width: 600px;  
+}
+
+.item {
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: lightgray;
+}
+
+.shoppingCart{
+    border: 1px solid black;
+    border-radius: 10px;
+    width: 300px;
+}

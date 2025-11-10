@@ -24,14 +24,17 @@ app.use(session({
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
 
+app.use((req, res, next) => {
+  if (!req.session.kurv) req.session.kurv = {}
+  next();
+})
 app.use('/indkoebskurv', router)
-
 
 
 app.get('/home', (req, res) => {
     console.log("Render index.pug");
     
-  res.render("index", { title: "Home Page"});
+    res.render("index", { title: "Home Page", fruits: items, cart: req.session.kurv });
 });
 
 app.get("/items", (req, res) => {

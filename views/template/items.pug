@@ -1,0 +1,7 @@
+div(class="itemsList")
+    h2 Fruits
+
+    div 
+        each fruit in fruits
+            li(class="item" onclick=`addToCart('${fruit.name}', 1)`)
+                | #{fruit.name} - #{fruit.price}kr (#{fruit.origin})
