@@ -28,6 +28,9 @@
     "test": ""
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "morgan": "^1.10.1",
+    "pug": "^3.0.3"
   }
 }
