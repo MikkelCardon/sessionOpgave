@@ -21,10 +21,17 @@ app.use(session({
   saveUninitialized: false,
 }));
 
+app.set("view engine", "pug");
+app.set("views", path.join(__dirname, "views"));
+
 app.use('/indkoebskurv', router)
 
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'static', 'index.html'))
+
+
+app.get('/home', (req, res) => {
+    console.log("Render index.pug");
+    
+  res.render("index", { title: "Home Page"});
 });
 
 app.get("/items", (req, res) => {
