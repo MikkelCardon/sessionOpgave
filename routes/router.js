@@ -7,13 +7,25 @@ router.get("/", (req, res) => {
     console.log("Fetching indkøbskurv");
 
     // if no 'kurv' init
-    if (!req.session.kurv) req.session.kurv = [];
+    if (!req.session.kurv) req.session.kurv = {}
 
     res.json(req.session.kurv);
 });
 
-router.put("/:fruit", (req, res) => {
-    
+router.put("/:fruit/:amount", (req, res) => {
+    const fruit = req.params.fruit
+    const amount = req.params.amount
+
+    let kurv = req.session.kurv
+
+    //Set / update
+    kurv[fruit] = amount
+
+    res.json(kurv)
+});
+
+router.delete("/:fruit", (req, res) => {
+    console.log("Deleting fruit ")
 });
 
 export const items = [
