@@ -19,8 +19,12 @@ main{
     background-color: lightgray;
 }
 
+.item img {
+    height: 75px;
+}
+
 .shoppingCart{
     border: 1px solid black;
     border-radius: 10px;
-    width: 300px;
+    width: 400px;
 }
