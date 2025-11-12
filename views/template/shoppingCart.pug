@@ -1,5 +1,5 @@
 div(class="shoppingCart")
     h2 Your Cart
     div 
-        each val, key in cart
-            li #{key}: #{val} pcs
+        each object in cart
+            li #{object.name}: #{object.amount} pcs - TOTAL: #{object.amount * object.price} Kr.
