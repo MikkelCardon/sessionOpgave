@@ -7,20 +7,33 @@ router.get("/", (req, res) => {
     console.log("Fetching indkøbskurv");
 
     // if no 'kurv' init
-    if (!req.session.kurv) req.session.kurv = {}
+    if (!req.session.kurv) req.session.kurv = []
 
     res.json(req.session.kurv);
 });
 
 router.put("/:fruit/:amount", (req, res) => {
     const fruit = req.params.fruit
-    const amount = req.params.amount
+    const amount = parseInt(req.params.amount)
 
     let kurv = req.session.kurv
 
-    //Set / update
-    kurv[fruit] = amount
+    const item = items.find(i => i.name.toLocaleLowerCase() === fruit.toLocaleLowerCase())
 
+    let cartItem = kurv.find(i => i.name.toLocaleLowerCase() === fruit.toLocaleLowerCase())
+
+    if(cartItem){
+        cartItem.amount++
+    }
+    else{
+        kurv.push({
+            name: item.name,
+            amount: 1,
+            price: item.price,
+            origin: item.origin
+        })
+    }
+    req.session.kurv = kurv
     res.json(kurv)
 });
 
