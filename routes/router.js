@@ -23,7 +23,7 @@ router.put("/:fruit/:amount", (req, res) => {
     let cartItem = kurv.find(i => i.name.toLocaleLowerCase() === fruit.toLocaleLowerCase())
 
     if(cartItem){
-        cartItem.amount++
+        cartItem.amount += amount
     }
     else{
         kurv.push({
@@ -33,6 +33,11 @@ router.put("/:fruit/:amount", (req, res) => {
             origin: item.origin
         })
     }
+
+    if(cartItem && cartItem.amount === 0){
+        kurv = kurv.filter(item => item.name !== cartItem.name);
+    }
+
     req.session.kurv = kurv
     res.json(kurv)
 });

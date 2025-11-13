@@ -1,5 +1,11 @@
 div(class="shoppingCart")
     h2 Your Cart
-    div 
+    div(class="shoppingCartItems" id="cartList")
         each object in cart
-            li #{object.name}: #{object.amount} pcs - TOTAL: #{object.amount * object.price} Kr.
+            div(class="shoppingCartItem") 
+                div #{object.name} - #{object.price} kr / stk
+                div(class="amountController")
+                    button(onclick=`addToCart('${object.name}', -1)`) -1
+                    div(class="amount") #{object.amount} 
+                    button(onclick =`addToCart('${object.name}', 1)`) +1
+                div Total: #{object.amount * object.price} Kr.

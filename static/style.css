@@ -20,11 +20,32 @@ main{
 }
 
 .item img {
-    height: 75px;
+    height: 30px;
 }
 
 .shoppingCart{
     border: 1px solid black;
     border-radius: 10px;
     width: 400px;
+}
+
+.shoppingCartItem{
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: lightgray;
+}
+
+.amountController {
+    display: flex;
+}
+
+.amount{
+    border: 1px solid black;
+    border-radius: 5px;
+    color: white;
+    background-color: rgb(63, 60, 60);
+}
+
+.button{
+    
 }
